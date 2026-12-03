@@ -1,0 +1,14 @@
+name: Update Jubla NZ Service Image
+
+on:
+  repository_dispatch:
+    types: [new-jubla-nz-service-image]
+
+jobs:
+  call-template:
+    uses: ./.github/workflows/update-image-template.yml
+    with:
+      image_version: ${{ github.event.client_payload.image_version }}
+      image_name: ghcr.io/jubla-nz/event-service-system
+      file_path: ./kubernetes/jubla-nz-service/02-deployment.yml
+      trigger_deploy: true
