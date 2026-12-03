@@ -1,21 +1,10 @@
 apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: traefik-pv
-spec:
-  capacity:
-    storage: 1Gi
-  accessModes:
-    - ReadWriteOnce
-  hostPath:
-    path: /mnt/data/traefik
-
----
-apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: traefik-pvc
+  namespace: default
+  name: traefik-certificates
 spec:
+  storageClassName: local-path-retain
   accessModes:
     - ReadWriteOnce
   resources:

@@ -50,4 +50,4 @@ spec:
       volumes:
         - name: traefik-storage
           persistentVolumeClaim:
-            claimName: traefik-pvc
+            claimName: traefik-certificates
