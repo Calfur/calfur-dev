@@ -69,6 +69,12 @@ jobs:
             --from-literal=chat-id=${{ secrets.STELLAR_FRONTLINE_TELEGRAM_CHAT_ID }} \
             --dry-run=client -o yaml | kubectl apply -f -
 
+          echo "Creating Jubla NZ Service auth secret"
+          kubectl create secret generic jubla-nz-service-auth \
+            --from-literal=password='${{ secrets.JUBLA_NZ_SERVICE_PASSWORD }}' \
+            --from-literal=session-secret='${{ secrets.JUBLA_NZ_SERVICE_SESSION_SECRET }}' \
+            --dry-run=client -o yaml | kubectl apply -f -
+
           echo "Applying storage classes"
           kubectl apply -k ${{ env.DEPLOY_PATH }}/kubernetes/storage
 

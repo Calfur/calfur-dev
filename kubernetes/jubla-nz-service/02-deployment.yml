@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: default
+  name: jubla-nz-service
+  labels:
+    app: jubla-nz-service
+
+spec:
+  # SQLite on a ReadWriteOnce volume: exactly one pod, old one stops before the new one starts.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: jubla-nz-service
+  template:
+    metadata:
+      labels:
+        app: jubla-nz-service
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: jubla-nz-service
+          image: ghcr.io/jubla-nz/event-service-system:latest
+          ports:
+            - name: web
+              containerPort: 3000
+          env:
+            - name: APP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: jubla-nz-service-auth
+                  key: password
+            - name: SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: jubla-nz-service-auth
+                  key: session-secret
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: web
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: web
+            periodSeconds: 30
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: jubla-nz-service-data
+      imagePullSecrets:
+        - name: ghcr-secret
