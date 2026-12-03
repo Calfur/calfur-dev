@@ -69,6 +69,9 @@ jobs:
             --from-literal=chat-id=${{ secrets.STELLAR_FRONTLINE_TELEGRAM_CHAT_ID }} \
             --dry-run=client -o yaml | kubectl apply -f -
 
+          echo "Applying storage classes"
+          kubectl apply -k ${{ env.DEPLOY_PATH }}/kubernetes/storage
+
           echo "Applying Traefik prerequisites"
           kubectl apply -k ${{ env.DEPLOY_PATH }}/kubernetes/traefik
           kubectl -n default rollout status deployment/traefik --timeout=120s

@@ -1,0 +1,10 @@
+# Same provisioner as the K3s default class `local-path`, but volumes are kept
+# when their claim is deleted. Use this class for data that must survive a
+# deleted PersistentVolumeClaim. Released volumes must be cleaned up manually.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: local-path-retain
+provisioner: rancher.io/local-path
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer

@@ -11,6 +11,7 @@ resources:
   - q-swiper/
   - star-wars-bild-countdown/
   - stellar-frontline/
+  - storage/
   - thirty-degrees-homepage/
   - traefik/
   - volleyballnacht/

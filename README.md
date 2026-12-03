@@ -111,6 +111,15 @@ the application (`app.kubernetes.io/part-of`) and repository ownership
 automatically removes owned Deployments, Services, IngressRoutes and Middlewares
 in `default` that are no longer declared. Storage, Secrets, CRDs and RBAC are retained.
 
+### Persistent storage
+
+Claims that hold data worth keeping use the StorageClass `local-path-retain`
+(`kubernetes/storage/`). It uses the K3s local-path provisioner, but its volumes
+are kept when their claim is deleted. Data lives on the node under
+`/var/lib/rancher/k3s/storage/`. A released volume must be deleted manually with
+`kubectl delete pv <name>` and its folder removed. Always set `storageClassName`
+explicitly: the storage class of an existing claim cannot be changed.
+
 ### Connect to server
 
 -   SSH with private key & password
