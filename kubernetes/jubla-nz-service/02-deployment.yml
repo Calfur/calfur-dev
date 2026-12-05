@@ -24,7 +24,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: jubla-nz-service
-          image: ghcr.io/jubla-nz/event-service-system:cd1d5140220d78962c689fac4d70c401cf4abb7f
+          image: ghcr.io/jubla-nz/event-service-system:904c659399e353e075053b5caff07c9677d09251
           ports:
             - name: web
               containerPort: 3000
