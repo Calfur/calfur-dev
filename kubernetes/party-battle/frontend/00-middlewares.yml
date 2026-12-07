@@ -1,0 +1,10 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  namespace: default
+  name: redirect-www-to-root-party-battle
+spec:
+  redirectRegex:
+    regex: ^https?://www\.party-battle\.thirty-degrees\.ch/(.*)
+    replacement: https://party-battle.thirty-degrees.ch/$1
+    permanent: true

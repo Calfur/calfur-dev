@@ -14,5 +14,16 @@ spec:
       services:
         - name: volleyballnacht
           port: 80
+    - match: Host(`www.volleyballnacht.jubla-nz.ch`)
+      kind: Rule
+      middlewares:
+        - name: redirect-www-to-root-volleyballnacht
+      services:
+        - name: volleyballnacht
+          port: 80
   tls:
     certResolver: myresolver
+    domains:
+      - main: volleyballnacht.jubla-nz.ch
+        sans:
+          - www.volleyballnacht.jubla-nz.ch
