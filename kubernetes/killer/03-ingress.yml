@@ -15,5 +15,16 @@ spec:
       services:
         - name: killer
           port: 80
+    - match: Host(`www.killer.jubla-nz.ch`)
+      kind: Rule
+      middlewares:
+        - name: redirect-www-to-root-killer
+      services:
+        - name: killer
+          port: 80
   tls:
     certResolver: myresolver
+    domains:
+      - main: killer.jubla-nz.ch
+        sans:
+          - www.killer.jubla-nz.ch

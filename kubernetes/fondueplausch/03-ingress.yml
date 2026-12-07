@@ -15,5 +15,16 @@ spec:
       services:
         - name: fondueplausch
           port: 80
+    - match: Host(`www.fondueplausch.jubla-nz.ch`)
+      kind: Rule
+      middlewares:
+        - name: redirect-www-to-root-fondueplausch
+      services:
+        - name: fondueplausch
+          port: 80
   tls:
     certResolver: myresolver
+    domains:
+      - main: fondueplausch.jubla-nz.ch
+        sans:
+          - www.fondueplausch.jubla-nz.ch

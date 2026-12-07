@@ -5,6 +5,7 @@ labels:
       app.kubernetes.io/part-of: thirty-degrees-homepage
       calfur.dev/managed-by: calfur-dev
 resources:
+  - 00-middlewares.yml
   - 01-service.yml
   - 02-deployment.yml
   - 03-ingress.yml

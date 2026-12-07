@@ -17,7 +17,16 @@ spec:
       services:
         - name: party-battle-frontend
           port: 80
+    - match: Host(`www.party-battle.thirty-degrees.ch`)
+      kind: Rule
+      middlewares:
+        - name: redirect-www-to-root-party-battle
+      services:
+        - name: party-battle-frontend
+          port: 80
   tls:
     certResolver: myresolver
-
-
+    domains:
+      - main: party-battle.thirty-degrees.ch
+        sans:
+          - www.party-battle.thirty-degrees.ch

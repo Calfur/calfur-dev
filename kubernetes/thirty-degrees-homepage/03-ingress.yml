@@ -14,5 +14,16 @@ spec:
       services:
         - name: thirty-degrees-homepage
           port: 80
+    - match: Host(`www.thirty-degrees.ch`)
+      kind: Rule
+      middlewares:
+        - name: redirect-www-to-root-thirty-degrees-homepage
+      services:
+        - name: thirty-degrees-homepage
+          port: 80
   tls:
-    certResolver: myresolver 
+    certResolver: myresolver
+    domains:
+      - main: thirty-degrees.ch
+        sans:
+          - www.thirty-degrees.ch
